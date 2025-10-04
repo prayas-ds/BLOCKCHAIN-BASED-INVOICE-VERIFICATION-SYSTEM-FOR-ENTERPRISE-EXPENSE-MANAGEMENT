@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>InvoiceGuard - Advanced Invoice Fraud Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet" />
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg" class="shield-icon" aria-hidden="true" focusable="false">
+                <path fill="#2563EB" d="M12 2L3 5v6c0 5 3.8 9.7 9 11 5.2-1.3 9-6 9-11V5l-9-3z"/>
+            </svg>
+            <span class="logo-text">InvoiceGuard</span>
+        </div>
+        <nav class="nav-links">
+            <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#" class="nav-link">Contact</a>
+        </nav>
+        <button class="dark-mode-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <svg width="20" height="20" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="moon-icon" aria-hidden="true" focusable="false">
+                <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+            </svg>
+        </button>
+        <div class="auth-buttons">
+            <a href="{{ url_for('login') }}" class="btn login-btn">Login</a>
+            <a href="{{ url_for('signup') }}" class="btn signup-btn">Sign Up</a>
+        </div>
+    </header>
+
+    <main class="hero">
+        <section class="hero-text">
+            <h1 class="headline">
+                <span class="gradient-blue">Advanced</span> <span class="gradient-gold">Invoice</span><br />
+                <span class="gradient-blue">Fraud</span> <span class="gradient-gold">Detection</span>
+            </h1>
+            <p class="subtext">
+                Protect your business from fraudulent invoices with our AI-powered detection system. Get instant analysis and real-time alerts to safeguard your finances.
+            </p>
+            <div class="hero-buttons">
+                <a href="{{ url_for('register_employee') }}" class="btn primary-btn">Get Started Free</a>
+            </div>
+        </section>
+    </main>
+
+    <section id="features" class="features">
+        <h2>Features</h2>
+        <div class="features-grid">
+            <div class="card feature-card">
+                <svg width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg" class="feature-icon">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="#2563eb"/>
+                </svg>
+                <h3>Employee Management</h3>
+                <p>Securely register and manage employee details for streamlined operations.</p>
+                <div class="feature-buttons">
+                    <a href="{{ url_for('employee_management') }}" class="btn primary-btn">View Employees</a>
+                </div>
+            </div>
+            <div class="card feature-card">
+                <svg width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg" class="feature-icon">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6m4 18H6V4h7v5h5v11z" fill="#2563eb"/>
+                </svg>
+                <h3>Invoice Upload</h3>
+                <p>Upload invoices effortlessly with automatic processing and storage.</p>
+                <div class="feature-buttons">
+                    <a href="{{ url_for('upload_invoice') }}" class="btn primary-btn">Upload Invoice</a>
+                </div>
+            </div>
+            <div class="card feature-card">
+                <svg width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg" class="feature-icon">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="#2563eb"/>
+                </svg>
+                <h3>Verification</h3>
+                <p>Verify the integrity and authenticity of documents using excel data.</p>
+                <div class="feature-buttons">
+                    <a href="{{ url_for('verify') }}" class="btn primary-btn">Verify Document</a>
+                </div>
+            </div>
+            <div class="card feature-card">
+                <svg width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg" class="feature-icon">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="#2563eb"/>
+                </svg>
+                <h3>Employee ID Check</h3>
+                <p>Extract Employee ID from invoice images using advanced OCR technology.</p>
+                <div class="feature-buttons">
+                    <a href="{{ url_for('employee_id_check') }}" class="btn primary-btn">Check Employee ID</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About InvoiceGuard</h2>
+        <p>InvoiceGuard is an advanced AI-powered system designed to detect and prevent fraudulent invoices. Using cutting-edge OCR technology and Excel data comparison, it ensures the integrity and authenticity of your financial documents, safeguarding your business from potential losses.</p>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="flashes">
+        {% for category, message in messages %}
+            <div class="{{ category }}">{{ message }}</div>
+        {% endfor %}
+        </div>
+    {% endif %}
+    {% endwith %}
+</body>
+</html>
